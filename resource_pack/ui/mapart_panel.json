@@ -1,0 +1,546 @@
+{
+  "namespace": "mapart_panel",
+
+  "main": {
+    "type": "screen",
+    "absorbs_input": true,
+    "always_accepts_input": false,
+    "force_render_below": false,
+    "is_showing_menu": true,
+    "render_game_behind": true,
+    "render_only_when_topmost": true,
+    "should_steal_mouse": false,
+    "controls": [
+      {
+        "screen_probe": {
+          "type": "panel",
+          "size": ["100%", "100%"],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 0,
+          "controls": []
+        }
+      },
+      {
+        "root@mapart_panel.root": {}
+      }
+    ]
+  },
+
+  "panel_button": {
+    "type": "button",
+    "size": [90, 20],
+    "controls": [
+      {
+        "bg": {
+          "type": "image",
+          "texture": "textures/netease/common/button/default",
+          "size": ["100%", "100%"],
+          "layer": 0
+        }
+      },
+      {
+        "label": {
+          "type": "label",
+          "text": "$label_text",
+          "color": [0.0, 0.0, 0.0],
+          "font_size": "normal",
+          "font_scale_factor": 1.0,
+          "text_alignment": "center",
+          "size": ["100%", "100%"],
+          "layer": 1
+        }
+      }
+    ]
+  },
+
+  "invisible_button": {
+    "type": "button",
+    "size": [90, 20],
+    "controls": []
+  },
+
+  "root": {
+    "type": "panel",
+    "size": [440, 268],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "layer": 2,
+    "controls": [
+      {
+        "bg": {
+          "type": "image",
+          "texture": "textures/ui/dialog_background_opaque",
+          "size": ["100%", "100%"],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 1
+        }
+      },
+      {
+        "title": {
+          "type": "label",
+          "text": "地图画生成器",
+          "color": [0.0, 0.0, 0.0],
+          "font_size": "normal",
+          "font_scale_factor": 1.5,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [12, 4],
+          "size": [158, 18],
+          "layer": 3
+        }
+      },
+      {
+        "hint": {
+          "type": "label",
+          "text": "① 读剪贴板 ② 选尺寸 ③ 预览 ④ 生成 · 左键选点 · =sset pos",
+          "color": [0.0, 0.0, 0.0],
+          "font_size": "normal",
+          "font_scale_factor": 1.0,
+          "text_alignment": "right",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [174, 8],
+          "size": [254, 12],
+          "layer": 3
+        }
+      },
+      {
+        "b64_edit@common.text_edit_box": {
+          "size": [416, 20],
+          "min_size": [416, 20],
+          "max_size": [416, 20],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [12, 24],
+          "layer": 3,
+          "$font_size": "normal",
+          "$text_box_text_color": [0.0, 0.0, 0.0],
+          "$place_holder_text_color": [0.0, 0.0, 0.0],
+          "$place_holder_text": "兜底区域：最大可接受4096字符，且可能造成严重卡顿，请优先使用读取剪贴板",
+          "enabled_newline": false,
+          "max_length": 4096
+        }
+      },
+      {
+        "source_label": {
+          "type": "label",
+          "text": "导入：把编码复制到剪贴板，也支持图片",
+          "color": [0.0, 0.0, 0.0],
+          "font_size": "normal",
+          "font_scale_factor": 1.0,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [12, 46],
+          "size": [292, 12],
+          "layer": 3
+        }
+      },
+      {
+        "count": {
+          "type": "label",
+          "text": "输入框 0 字符",
+          "color": [0.0, 0.0, 0.0],
+          "font_size": "normal",
+          "font_scale_factor": 1.0,
+          "text_alignment": "right",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [310, 46],
+          "size": [118, 12],
+          "layer": 3
+        }
+      },
+      {
+        "size_label": {
+          "type": "label",
+          "text": "边长",
+          "color": [0.0, 0.0, 0.0],
+          "font_size": "normal",
+          "font_scale_factor": 1.0,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [12, 63],
+          "size": [32, 12],
+          "layer": 3
+        }
+      },
+      {
+        "size_edit@common.text_edit_box": {
+          "size": [46, 20],
+          "min_size": [46, 20],
+          "max_size": [46, 20],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [46, 60],
+          "layer": 3,
+          "$font_size": "normal",
+          "$text_box_text_color": [0.0, 0.0, 0.0],
+          "$place_holder_text": "64",
+          "enabled_newline": false,
+          "max_length": 8
+        }
+      },
+      {
+        "native_btn@mapart_panel.panel_button": {
+          "size": [78, 20],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [98, 60],
+          "layer": 4,
+          "$label_text": "原分辨率"
+        }
+      },
+      {
+        "scale_edit@common.text_edit_box": {
+          "size": [46, 20],
+          "min_size": [46, 20],
+          "max_size": [46, 20],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [180, 60],
+          "layer": 3,
+          "$font_size": "normal",
+          "$text_box_text_color": [0.0, 0.0, 0.0],
+          "$place_holder_text": "50%",
+          "enabled_newline": false,
+          "max_length": 5
+        }
+      },
+      {
+        "scale_btn@mapart_panel.panel_button": {
+          "size": [60, 20],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [230, 60],
+          "layer": 4,
+          "$label_text": "按比例"
+        }
+      },
+      {
+        "palette_hint": {
+          "type": "label",
+          "text": "图片 47 色（编码自带）",
+          "color": [0.0, 0.0, 0.0],
+          "font_size": "normal",
+          "font_scale_factor": 1.0,
+          "text_alignment": "right",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [294, 64],
+          "size": [134, 12],
+          "layer": 3
+        }
+      },
+      {
+        "frame_slider@common.slider": {
+          "size": [236, 20],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [12, 218],
+          "layer": 4,
+          "$slider_name": "#MapArtPanelScreen.OnFrameSliderChange",
+          "$slider_value_binding_name": "#MapArtPanelScreen.ReturnFrameSliderValue",
+          "$slider_steps_binding_name": "#MapArtPanelScreen.ReturnFrameSliderStep",
+          "$slider_tts_text_value": "#netease_tts_text_value",
+          "$background_default_control": "common.slider_background",
+          "$background_hover_control": "common.slider_background_hover",
+          "$progress_default_control": "common.slider_progress",
+          "$progress_default_clip_direction": "left"
+        }
+      },
+      {
+        "frame_slider_hit@mapart_panel.invisible_button": {
+          "size": [236, 20],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [12, 218],
+          "layer": 5
+        }
+      },
+      {
+        "bg_btn@mapart_panel.panel_button": {
+          "size": [74, 20],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [12, 83],
+          "layer": 4,
+          "$label_text": "背景：白"
+        }
+      },
+      {
+        "anchor_btn@mapart_panel.panel_button": {
+          "size": [78, 20],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [90, 83],
+          "layer": 4,
+          "$label_text": "基准：中心"
+        }
+      },
+      {
+        "frame_hint": {
+          "type": "label",
+          "text": "滑条越大每帧铺得越多，0 为不分帧",
+          "color": [0.0, 0.0, 0.0],
+          "font_size": "normal",
+          "font_scale_factor": 1.0,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [172, 87],
+          "size": [256, 12],
+          "layer": 3
+        }
+      },
+      {
+        "frame_value": {
+          "type": "label",
+          "text": "分帧：6 毫秒",
+          "color": [0.0, 0.0, 0.0],
+          "font_size": "normal",
+          "font_scale_factor": 1.0,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [252, 222],
+          "size": [176, 12],
+          "layer": 3
+        }
+      },
+      {
+        "mode_label": {
+          "type": "label",
+          "text": "当前：边长 64 → 点「生成」",
+          "color": [0.0, 0.0, 0.0],
+          "font_size": "normal",
+          "font_scale_factor": 1.25,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [12, 106],
+          "size": [416, 24],
+          "layer": 3
+        }
+      },
+      {
+        "pos_label": {
+          "type": "label",
+          "text": "位置：跟随你（朝你面对的方向展开）",
+          "color": [0.0, 0.0, 0.0],
+          "font_size": "normal",
+          "font_scale_factor": 1.0,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [12, 132],
+          "size": [416, 12],
+          "layer": 3
+        }
+      },
+      {
+        "progress_label": {
+          "type": "label",
+          "text": "进度",
+          "color": [0.0, 0.0, 0.0],
+          "font_size": "normal",
+          "font_scale_factor": 1.0,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [12, 146],
+          "size": [44, 12],
+          "layer": 3
+        }
+      },
+      {
+        "progress": {
+          "type": "label",
+          "text": "",
+          "color": [0.0, 0.0, 0.0],
+          "font_size": "normal",
+          "font_scale_factor": 1.0,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [60, 146],
+          "size": [368, 12],
+          "layer": 3
+        }
+      },
+      {
+        "status": {
+          "type": "label",
+          "text": "",
+          "color": [0.0, 0.0, 0.0],
+          "font_size": "normal",
+          "font_scale_factor": 1.25,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [12, 160],
+          "size": [416, 24],
+          "layer": 3
+        }
+      },
+      {
+        "status_log": {
+          "type": "label",
+          "text": "",
+          "color": [0.0, 0.0, 0.0],
+          "font_size": "normal",
+          "font_scale_factor": 1.0,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [12, 186],
+          "size": [416, 30],
+          "layer": 3
+        }
+      },
+      {
+        "paste_btn@mapart_panel.panel_button": {
+          "size": [100, 20],
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left",
+          "offset": [12, -6],
+          "layer": 4,
+          "$label_text": "读取剪贴板"
+        }
+      },
+      {
+        "gen_btn@mapart_panel.panel_button": {
+          "size": [56, 20],
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left",
+          "offset": [116, -6],
+          "layer": 4,
+          "$label_text": "生成"
+        }
+      },
+      {
+        "preview_btn@mapart_panel.panel_button": {
+          "size": [56, 20],
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left",
+          "offset": [176, -6],
+          "layer": 4,
+          "$label_text": "预览"
+        }
+      },
+      {
+        "orient_btn@mapart_panel.panel_button": {
+          "size": [88, 20],
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left",
+          "offset": [236, -6],
+          "layer": 4,
+          "$label_text": "放置：竖墙"
+        }
+      },
+      {
+        "cancel_btn@mapart_panel.panel_button": {
+          "size": [48, 20],
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left",
+          "offset": [328, -6],
+          "layer": 4,
+          "$label_text": "取消"
+        }
+      },
+      {
+        "close_btn@mapart_panel.panel_button": {
+          "size": [48, 20],
+          "anchor_from": "bottom_right",
+          "anchor_to": "bottom_right",
+          "offset": [-12, -6],
+          "layer": 4,
+          "$label_text": "关闭"
+        }
+      },
+      {
+        "ask": {
+          "type": "panel",
+          "size": [380, 170],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 6,
+          "visible": false,
+          "controls": [
+            {
+              "ask_bg": {
+                "type": "image",
+                "texture": "textures/ui/dialog_background_opaque",
+                "size": ["100%", "100%"],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "layer": 1
+              }
+            },
+            {
+              "ask_title": {
+                "type": "label",
+                "text": "图片太高，放不进一面墙",
+                "color": [0.0, 0.0, 0.0],
+                "font_size": "normal",
+                "font_scale_factor": 1.25,
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "offset": [0, 8],
+                "size": [356, 18],
+                "layer": 2
+              }
+            },
+            {
+              "ask_text": {
+                "type": "label",
+                "text": "",
+                "color": [0.0, 0.0, 0.0],
+                "font_size": "normal",
+                "font_scale_factor": 1.0,
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "offset": [0, 30],
+                "size": [356, 32],
+                "layer": 2
+              }
+            },
+            {
+              "opt1@mapart_panel.panel_button": {
+                "size": [340, 20],
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "offset": [0, 66],
+                "layer": 3,
+                "$label_text": ""
+              }
+            },
+            {
+              "opt2@mapart_panel.panel_button": {
+                "size": [340, 20],
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "offset": [0, 90],
+                "layer": 3,
+                "$label_text": ""
+              }
+            },
+            {
+              "opt3@mapart_panel.panel_button": {
+                "size": [340, 20],
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "offset": [0, 114],
+                "layer": 3,
+                "$label_text": ""
+              }
+            },
+            {
+              "opt_cancel@mapart_panel.panel_button": {
+                "size": [120, 20],
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "offset": [0, 142],
+                "layer": 3,
+                "$label_text": "取消"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

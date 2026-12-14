@@ -1,0 +1,12 @@
+{
+  "format_version": "1.10",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mapart:canvas_item"
+    },
+    "components": {
+      "minecraft:icon": "mapart:canvas_item",
+      "minecraft:hover_text_color": "aqua"
+    }
+  }
+}

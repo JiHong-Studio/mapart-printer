@@ -1,0 +1,21 @@
+{
+  "format_version": "1.10",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mapart:canvas_item",
+      "category": "items"
+    },
+    "components": {
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": false,
+      "minecraft:foil": false,
+      "minecraft:use_duration": 0,
+      "netease:allow_offhand": {
+        "value": true
+      },
+      "netease:customtips": {
+        "value": "§7右键打开「地图画生成器」\n§7把 PNG 图片的 base64 粘进去即可\n§7地图画会生成在你面前的墙上"
+      }
+    }
+  }
+}

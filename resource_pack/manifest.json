@@ -1,0 +1,31 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Printer 地图画生成器 资源包",
+    "description": "Printer 资源包（道具贴图 / 面板 UI / 中文名）| NetEase Bedrock",
+    "uuid": "8b90af40-d4c2-4078-9213-5cfe02c06afd",
+    "version": [
+      0,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      19,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "description": "MapArt Resources",
+      "type": "resources",
+      "uuid": "76b3d2c7-5f4d-4d7e-b09c-c11e5a2ecdfb",
+      "version": [
+        0,
+        1,
+        0
+      ]
+    }
+  ],
+  "dependencies": []
+}

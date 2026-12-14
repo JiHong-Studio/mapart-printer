@@ -1,0 +1,40 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Printer 地图画生成器",
+    "description": "Printer · 粘贴 base64/编码自动铺地图画 | NetEase Bedrock ModSDK",
+    "uuid": "6ce09130-4334-4475-b23c-17ea69cf5446",
+    "version": [
+      0,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      19,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "description": "MapArt Behavior",
+      "type": "data",
+      "uuid": "e25fdf46-5dc4-4247-a1a4-22bc79c53fcd",
+      "version": [
+        0,
+        1,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "8b90af40-d4c2-4078-9213-5cfe02c06afd",
+      "version": [
+        0,
+        1,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+
+# 依赖与构建产物（777M，不该进仓库）
+node_modules/
+printer-explainer/out/
+printer-explainer/dist/

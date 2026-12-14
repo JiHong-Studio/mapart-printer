@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "mapart",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "mapart:canvas_item": {
+      "textures": "textures/items/mapart_canvas"
+    }
+  }
+}
